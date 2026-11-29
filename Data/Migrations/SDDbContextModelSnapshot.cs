@@ -35,6 +35,9 @@ namespace SDCoursesAPI.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<int?>("DepartmentStID")
+                        .HasColumnType("int");
+
                     b.Property<int?>("Duration")
                         .HasColumnType("int");
 
@@ -44,7 +47,40 @@ namespace SDCoursesAPI.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("DepartmentStID");
+
                     b.ToTable("Courses");
+                });
+
+            modelBuilder.Entity("SDCoursesAPI.Entities.Department", b =>
+                {
+                    b.Property<int>("stID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("stID"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("stID");
+
+                    b.ToTable("Departments");
+                });
+
+            modelBuilder.Entity("SDCoursesAPI.Entities.Course", b =>
+                {
+                    b.HasOne("SDCoursesAPI.Entities.Department", "Department")
+                        .WithMany("Courses")
+                        .HasForeignKey("DepartmentStID");
+
+                    b.Navigation("Department");
+                });
+
+            modelBuilder.Entity("SDCoursesAPI.Entities.Department", b =>
+                {
+                    b.Navigation("Courses");
                 });
 #pragma warning restore 612, 618
         }
